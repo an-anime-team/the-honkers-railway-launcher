@@ -31,7 +31,7 @@ pub fn launch(sender: ComponentSender<App>) {
                     .game
                     .path
                     .for_edition(config.launcher.edition)
-                    .join("StarRail_Data/Plugins/x86_64/Telemetry.dll");
+                    .join(game_info::GAME_TELEMETRY_DLL);
 
                 if telemetry.exists() {
                     std::fs::remove_file(telemetry)?;

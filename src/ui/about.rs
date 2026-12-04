@@ -23,11 +23,11 @@ impl SimpleComponent for AboutDialog {
 
     view! {
         dialog = adw::AboutDialog {
-            set_application_name: "The Honkers Railway Launcher",
+            set_application_name: "Petit Planet Launcher",
             set_application_icon: APP_ID,
 
-            set_website: "https://github.com/an-anime-team/the-honkers-railway-launcher",
-            set_issue_url: "https://github.com/an-anime-team/the-honkers-railway-launcher/issues",
+            set_website: "https://github.com/WJQ0411/the-honkers-railway-launcher",
+            set_issue_url: "https://github.com/WJQ0411/the-honkers-railway-launcher/issues",
 
             set_license_type: gtk::License::Gpl30Only,
             set_version: &APP_VERSION,

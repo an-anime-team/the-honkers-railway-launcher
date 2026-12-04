@@ -1,13 +1,13 @@
 [package]
-name = "honkers-railway-launcher"
+name = "petit-planet-launcher"
 version = "1.15.3"
-description = "The Honkers Railway launcher"
+description = "Petit Planet (星布谷地) launcher"
 authors = [
     "Nikita Podvirnyi <krypt0nn@vk.com>",
     "@JohnTheCoolingFan <https://github.com/JohnTheCoolingFan>"
 ]
-homepage = "https://github.com/an-anime-team/the-honkers-railway-launcher"
-repository = "https://github.com/an-anime-team/the-honkers-railway-launcher"
+homepage = "https://github.com/WJQ0411/the-honkers-railway-launcher"
+repository = "https://github.com/WJQ0411/the-honkers-railway-launcher"
 license = "GPL-3.0"
 edition = "2021"
 build = "build.rs"
@@ -21,6 +21,12 @@ opt-level = "s"
 [build-dependencies]
 glib-build-tools = "0.20"
 
+# NOTE: the SDK itself is still the upstream star-rail flavour. It provides the
+# launcher state machine, wine/DXVK handling and the patch system, so this
+# dependency has to stay on the "star-rail" feature until an SDK build with
+# Petit Planet support is available. Everything the launcher itself decides
+# about the target game (executable, data folder, install paths, process name)
+# lives in `src/game_info.rs`.
 [dependencies.anime-launcher-sdk]
 git = "https://github.com/an-anime-team/anime-launcher-sdk"
 tag = "1.36.11"

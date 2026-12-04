@@ -1,7 +1,7 @@
 welcome = Selamat datang
 
 welcome-page-message =
-    Halo! Selamat datang di The Honkers Railway Launcher
+    Halo! Selamat datang di Petit Planet Launcher
 
     Kami harus mempersiapkan beberapa hal dan mengunduh komponen bawaan sebelum Anda dapat menjalankan game
 

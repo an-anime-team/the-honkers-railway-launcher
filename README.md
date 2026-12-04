@@ -1,3 +1,19 @@
+# Petit Planet Launcher (星布谷地启动器)
+
+An unofficial Linux launcher for **Petit Planet (星布谷地)**, built on top of
+[The Honkers Railway Launcher](https://github.com/an-anime-team/the-honkers-railway-launcher).
+It sets up Wine, installs and updates the game, and launches `PetitPlanet.exe`.
+
+Everything that identifies the target game — the executable, the Unity data folder,
+the install folder names, the process name used by the "kill game" button and the
+background API business id — is defined in [`src/game_info.rs`](src/game_info.rs).
+
+> [!NOTE]
+> The upstream `anime-launcher-sdk` crate is still the star-rail flavour: it provides
+> the launcher state machine, wine/DXVK handling and the patch system, but its remote
+> API endpoints and the bundled patch still belong to the original game. A fully
+> functional build therefore needs an SDK build with Petit Planet support.
+
 | Modern style | Classic style |
 | :-: | :-: |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="repository/main-modern-dark.png"><img src="repository/main-modern.png"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="repository/main-classic-dark.png"><img src="repository/main-classic.png"></picture> |

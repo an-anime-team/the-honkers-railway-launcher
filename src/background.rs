@@ -134,7 +134,7 @@ impl BackgroundSpec {
                 .ok_or_else(|| anyhow::anyhow!("Failed to list games in the backgrounds API"))?
                 .iter()
                 .find(|game| match game["game"]["biz"].as_str() {
-                    Some(biz) => biz.starts_with("hkrpg_"),
+                    Some(biz) => biz.starts_with(crate::game_info::GAME_BIZ_PREFIX),
                     _ => false
                 })
                 .ok_or_else(|| anyhow::anyhow!("Failed to find the game in the backgrounds API"))?
@@ -229,7 +229,7 @@ fn finalize_file(bg_info: &Background, from: &Path, to: &Path) -> anyhow::Result
     }
 
     // If it failed to re-code the file - just copy it
-    // Will happen with HSR because devs apparently named
+    // Will happen with the game because devs apparently named
     // their background image ".webp" while it's JPEG
     if !to.exists() {
         std::fs::copy(from, to).context(format!("Copying {to:?}"))?;

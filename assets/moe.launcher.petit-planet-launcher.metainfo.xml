@@ -1,20 +1,20 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <component type="desktop-application">
-  <id>moe.launcher.the-honkers-railway-launcher</id>
-  <name>The Honkers Railway Launcher</name>
-  <summary>Play your favorite Honkai Railway game on Linux</summary>
-  <summary xml:lang="de">Spielen Sie Ihr Lieblings-Honkai-Railway-Spiel auf Linux</summary>
-  <summary xml:lang="ru">Играйте в вашу любимую игру Honkai Railway на Linux</summary>
-  <summary xml:lang="es">Juega a tu juego favorito de Honkai Railway en Linux</summary>
-  <summary xml:lang="it">Gioca al tuo gioco preferito di Honkai Railway su Linux</summary>
-  <summary xml:lang="hu">Játssz a kedvenc Honkai Railway játékoddal Linux-on!</summary>
+  <id>moe.launcher.petit-planet-launcher</id>
+  <name>Petit Planet Launcher</name>
+  <summary>Play Petit Planet (星布谷地) on Linux</summary>
+  <summary xml:lang="de">Spielen Sie Petit Planet (星布谷地) auf Linux</summary>
+  <summary xml:lang="ru">Играйте в Petit Planet (星布谷地) на Linux</summary>
+  <summary xml:lang="es">Juega a Petit Planet (星布谷地) en Linux</summary>
+  <summary xml:lang="it">Gioca a Petit Planet (星布谷地) su Linux</summary>
+  <summary xml:lang="hu">Játssz a Petit Planet (星布谷地) játékkal Linux-on!</summary>
   <description>
-    <p>The Honkers Railway Launcher is an unofficial launcher for a certain video game that handles setting up Wine, installing the game and running it on Linux.</p>
-    <p xml:lang="de">Der Honkers Railway Launcher ist ein inoffizieller Launcher für ein bestimmtes Videospiel, der die Installation von Wine, die Installation des Spiels und das Ausführen unter Linux übernimmt.</p>
-    <p xml:lang="ru">Honkers Railway Launcher - это неофициальный лаунчер для определённой видеоигры, который настраивает Wine, устанавливает игру и запускает её на Linux.</p>
-    <p xml:lang="es">Honkers Railway Launcher es un launcher no oficial para un determinado videojuego que se encarga de configurar Wine, instalar el juego y ejecutarlo en Linux.</p>
-    <p xml:lang="it">Honkers Railway Launcher è un launcher non ufficiale per un certo videogioco che gestisce la configurazione di Wine, l'installazione del gioco e l'esecuzione su Linux.</p>
-    <p xml:lang="hu">A Honkers Railway Launcher egy nem-hivatalos launcher egy bizonyos videojátékhoz, amely beállítja a Wine-t, telepíti a játékot és futtatja Linux-on.</p>
+    <p>Petit Planet Launcher is an unofficial launcher for Petit Planet (星布谷地) that handles setting up Wine, installing the game and running it on Linux.</p>
+    <p xml:lang="de">Der Petit Planet Launcher ist ein inoffizieller Launcher für Petit Planet (星布谷地), der die Installation von Wine, die Installation des Spiels und das Ausführen unter Linux übernimmt.</p>
+    <p xml:lang="ru">Petit Planet Launcher - это неофициальный лаунчер для Petit Planet (星布谷地), который настраивает Wine, устанавливает игру и запускает её на Linux.</p>
+    <p xml:lang="es">Petit Planet Launcher es un launcher no oficial para Petit Planet (星布谷地) que se encarga de configurar Wine, instalar el juego y ejecutarlo en Linux.</p>
+    <p xml:lang="it">Petit Planet Launcher è un launcher non ufficiale per Petit Planet (星布谷地) che gestisce la configurazione di Wine, l'installazione del gioco e l'esecuzione su Linux.</p>
+    <p xml:lang="hu">A Petit Planet Launcher egy nem-hivatalos launcher a Petit Planet (星布谷地) játékhoz, amely beállítja a Wine-t, telepíti a játékot és futtatja Linux-on.</p>
   </description>
   <developer id="moe.launcher">
     <name>An Anime Team</name>
@@ -37,11 +37,11 @@
         <caption>Launcher settings (Modern look)</caption>
     </screenshot>
   </screenshots>
-  <launchable type="desktop-id">moe.launcher.the-honkers-railway-launcher.desktop</launchable>
+  <launchable type="desktop-id">moe.launcher.petit-planet-launcher.desktop</launchable>
   <url type="homepage">https://launcher.moe/</url>
   <url type="donation">https://opencollective.com/dawn-winery</url>
-  <url type="vcs-browser">https://github.com/an-anime-team/the-honkers-railway-launcher</url>
-  <url type="bugtracker">https://github.com/an-anime-team/the-honkers-railway-launcher/issues</url>
+  <url type="vcs-browser">https://github.com/WJQ0411/the-honkers-railway-launcher</url>
+  <url type="bugtracker">https://github.com/WJQ0411/the-honkers-railway-launcher/issues</url>
   <project_license>GPL-3.0-or-later</project_license>
   <metadata_license>CC0-1.0</metadata_license>
   <categories>

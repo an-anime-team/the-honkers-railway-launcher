@@ -125,10 +125,6 @@ impl SimpleComponent for App {
             },
 
             section! {
-                &tr!("wish-url") => WishUrl
-            },
-
-            section! {
                 &tr!("about") => About
             }
         }
@@ -218,7 +214,7 @@ impl SimpleComponent for App {
                             set_title_widget = &adw::WindowTitle {
                                 #[watch]
                                 set_title: match model.style {
-                                    LauncherStyle::Modern => "The Honkers Railway Launcher",
+                                    LauncherStyle::Modern => "Petit Planet Launcher",
                                     LauncherStyle::Classic => ""
                                 }
                             },
@@ -261,7 +257,7 @@ impl SimpleComponent for App {
                                 },
 
                                 gtk::Label {
-                                    set_label: "The Honkers Railway Launcher",
+                                    set_label: "Petit Planet Launcher",
                                     set_margin_top: 32,
                                     add_css_class: "title-1"
                                 }
@@ -641,7 +637,7 @@ impl SimpleComponent for App {
                                                 let result = std::process::Command::new("pkill")
                                                     .arg("-f") // full text search
                                                     .arg("-i") // case-insensitive
-                                                    .arg("StarRail\\.exe")
+                                                    .arg(game_info::game_process_pattern())
                                                     .spawn();
 
                                                 if let Err(err) = result {

@@ -1,7 +1,7 @@
 welcome = 欢迎
 
 welcome-page-message =
-    你好呀～欢迎使用 The Honkers Railway Launcher
+    你好呀～欢迎使用 星布谷地启动器
 
     在开始游戏之前，程序需要进行准备，并下载默认组件
 
@@ -21,7 +21,7 @@ tos-violation-warning-message =
 
     一旦被认定违反协议，{company-name}/{company-alter-name}有可能对你的账号做出任何处理，包括封号。
 
-    如果你了解并接受通过非官方许可方式玩这款游戏所带来的风险，请单击“确定”。让我们一直抢过提瓦特大陆吧！
+    如果你了解并接受通过非官方许可方式玩这款游戏所带来的风险，请单击“确定”。
 
 tos-dialog-title = 你确定了解我们所说的意思吗？
 tos-dialog-message =

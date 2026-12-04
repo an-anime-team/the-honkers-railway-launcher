@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Retargeted the launcher from Honkai: Star Rail to Petit Planet (星布谷地)
+- Added `src/game_info.rs` as the single source of truth for the target game's executable, data folder, install folders, process name and background API business id
+- Renamed the application to `Petit Planet Launcher` (`moe.launcher.petit-planet-launcher`), including desktop entry, AppStream metadata, glib resources and launcher data folder
+- Updated UI copy (window title, welcome page, about dialog, locales) for the new game
+- Removed the HSR-only "open wishes" menu entry
+
 ## [1.15.3] - 2026-09-11
 
 ### Added

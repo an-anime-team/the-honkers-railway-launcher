@@ -14,6 +14,7 @@ use tracing_subscriber::prelude::*;
 use tracing_subscriber::filter::*;
 
 pub mod move_files;
+pub mod game_info;
 pub mod i18n;
 pub mod background;
 pub mod ui;
@@ -21,8 +22,8 @@ pub mod ui;
 use ui::main::*;
 use ui::first_run::main::*;
 
-pub const APP_ID: &str = "moe.launcher.the-honkers-railway-launcher";
-pub const APP_RESOURCE_PATH: &str = "/moe/launcher/the-honkers-railway-launcher";
+pub const APP_ID: &str = "moe.launcher.petit-planet-launcher";
+pub const APP_RESOURCE_PATH: &str = "/moe/launcher/petit-planet-launcher";
 
 pub const APP_VERSION: &str = env!("CARGO_PKG_VERSION");
 pub const APP_DEBUG: bool = cfg!(debug_assertions);
@@ -56,38 +57,38 @@ lazy_static::lazy_static! {
 
     pub static ref GAME: Game = Game::new(CONFIG.game.path.for_edition(CONFIG.launcher.edition), CONFIG.launcher.edition);
 
-    /// Path to launcher folder. Standard is `$HOME/.local/share/honkers-railway-launcher`
+    /// Path to launcher folder. Standard is `$HOME/.local/share/petit-planet-launcher`
     pub static ref LAUNCHER_FOLDER: PathBuf = launcher_dir().expect("Failed to get launcher folder");
 
-    /// Path to launcher's cache folder. Standard is `$HOME/.cache/honkers-railway-launcher`
+    /// Path to launcher's cache folder. Standard is `$HOME/.cache/petit-planet-launcher`
     pub static ref CACHE_FOLDER: PathBuf = cache_dir().expect("Failed to get launcher's cache folder");
 
-    /// Path to `debug.log` file. Standard is `$HOME/.local/share/honkers-railway-launcher/debug.log`
+    /// Path to `debug.log` file. Standard is `$HOME/.local/share/petit-planet-launcher/debug.log`
     pub static ref DEBUG_FILE: PathBuf = LAUNCHER_FOLDER.join("debug.log");
 
-    /// Path to `background` file. Standard is `$HOME/.local/share/honkers-railway-launcher/background`
+    /// Path to `background` file. Standard is `$HOME/.local/share/petit-planet-launcher/background`
     pub static ref BACKGROUND_FILE: PathBuf = LAUNCHER_FOLDER.join("background");
 
-    /// Path to `background-overlay` file. Standard is `$HOME/.local/share/honkers-railway-launcher/background-overlay`
+    /// Path to `background-overlay` file. Standard is `$HOME/.local/share/petit-planet-launcher/background-overlay`
     pub static ref BACKGROUND_OVERLAY_FILE: PathBuf = LAUNCHER_FOLDER.join("background-overlay");
 
-    /// Path to the processed `background` file. Standard is `$HOME/.cache/honkers-railway-launcher/background`
+    /// Path to the processed `background` file. Standard is `$HOME/.cache/petit-planet-launcher/background`
     pub static ref PROCESSED_BACKGROUND_FILE: PathBuf = CACHE_FOLDER.join("background");
 
-    /// Path to the processed `background-overlay` file. Standard is `$HOME/.cache/honkers-railway-launcher/background-overlay`
+    /// Path to the processed `background-overlay` file. Standard is `$HOME/.cache/petit-planet-launcher/background-overlay`
     pub static ref PROCESSED_BACKGROUND_OVERLAY_FILE: PathBuf = CACHE_FOLDER.join("background-overlay");
 
-    /// Path to the processed `background-video` file. Standard is `$HOME/.cache/honkers-railway-launcher/background-video`
+    /// Path to the processed `background-video` file. Standard is `$HOME/.cache/petit-planet-launcher/background-video`
     pub static ref BACKGROUND_VIDEO_FILE: PathBuf = CACHE_FOLDER.join("background-video");
 
     /// Path to `.keep-background` file. Used to mark launcher that it shouldn't update background picture
     ///
-    /// Standard is `$HOME/.local/share/honkers-railway-launcher/.keep-background`
+    /// Standard is `$HOME/.local/share/petit-planet-launcher/.keep-background`
     pub static ref KEEP_BACKGROUND_FILE: PathBuf = LAUNCHER_FOLDER.join(".keep-background");
 
     /// Path to `.first-run` file. Used to mark launcher that it should run FirstRun window
     ///
-    /// Standard is `$HOME/.local/share/honkers-railway-launcher/.first-run`
+    /// Standard is `$HOME/.local/share/petit-planet-launcher/.first-run`
     pub static ref FIRST_RUN_FILE: PathBuf = LAUNCHER_FOLDER.join(".first-run");
 
     /// Global app's css
@@ -159,10 +160,10 @@ lazy_static::lazy_static! {
 fn print_help() {
     println!(
         r#"
-Honkers Railway Launcher {APP_VERSION}
+Petit Planet Launcher {APP_VERSION}
 
 Usage:
-  honkers-railway-launcher [OPTION...]
+  petit-planet-launcher [OPTION...]
 
 Options:
   -h, --help            Show this help message and exit
@@ -182,6 +183,10 @@ GTK options are supported as well. Use --help-all to list them.
 fn main() -> anyhow::Result<()> {
     // Setup custom panic handler
     human_panic::setup_panic!(human_panic::metadata!());
+
+    // Keep the launcher's own folders named after this launcher rather than the
+    // upstream project. Must run before `LAUNCHER_FOLDER` / `CACHE_FOLDER` are used
+    game_info::ensure_launcher_folders();
 
     // Print the help message before doing anything else so that it doesn't get
     // mixed with the tracing output, and doesn't create the launcher folders
@@ -328,8 +333,8 @@ fn main() -> anyhow::Result<()> {
     relm4::set_global_css(&GLOBAL_CSS);
 
     // Set application's title
-    gtk::glib::set_application_name("The Honkers Railway Launcher");
-    gtk::glib::set_program_name(Some("The Honkers Railway Launcher"));
+    gtk::glib::set_application_name("Petit Planet Launcher");
+    gtk::glib::set_program_name(Some("Petit Planet Launcher"));
 
     // Set UI language
     let lang = CONFIG

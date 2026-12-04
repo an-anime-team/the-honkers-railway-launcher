@@ -1,7 +1,7 @@
 welcome = Welcome
 
 welcome-page-message =
-    Hi there! Welcome to the The Honkers Railway Launcher
+    Hi there! Welcome to the Petit Planet Launcher
 
     We need to prepare some stuff and download default components before you could run the game
 

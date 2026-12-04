@@ -1486,7 +1486,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "honkers-railway-launcher"
+name = "petit-planet-launcher"
 version = "1.15.3"
 dependencies = [
  "anime-launcher-sdk",

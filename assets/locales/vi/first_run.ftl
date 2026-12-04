@@ -1,7 +1,7 @@
 welcome = Chào mừng
 
 welcome-page-message =
-    Chào bạn! Chào mừng đến với Honkers Launcher (thằng dịch chơi Honkai)
+    Chào bạn! Chào mừng đến với Petit Planet Launcher
 
     Chúng tôi cần chuẩn bị một số thứ và tải xuống các thành phần mặc định trước khi bạn có thể chạy trò chơi
 

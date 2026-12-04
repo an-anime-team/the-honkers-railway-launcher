@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Petit Planet Launcher
+Name[zh_CN]=星布谷地启动器
+Name[zh_TW]=星布谷地啟動器
+Icon=icon
+Exec=AppRun
+Type=Application
+Categories=Game
+Terminal=false
+Keywords=ppl;xbgd;

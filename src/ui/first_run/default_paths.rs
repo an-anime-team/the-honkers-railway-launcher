@@ -338,8 +338,8 @@ impl SimpleAsyncComponent for DefaultPathsApp {
                             self.runners = result.join("runners");
                             self.dxvks = result.join("dxvks");
                             self.prefix = result.join("prefix");
-                            self.game_global = result.join("HSR");
-                            self.game_china = result.join("HSR China"); // TODO change this
+                            self.game_global = result.join(game_info::GAME_FOLDER);
+                            self.game_china = result.join(game_info::GAME_FOLDER_CHINA);
                             self.components = result.join("components");
                             self.patch = result.join("patch");
 

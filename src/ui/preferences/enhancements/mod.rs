@@ -18,12 +18,10 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 use adw::prelude::*;
-
 use anime_launcher_sdk::config::ConfigExt;
 use anime_launcher_sdk::star_rail::config::Config;
 use anime_launcher_sdk::config::schema_blanks::prelude::*;
 use anime_launcher_sdk::is_available;
-
 use enum_ordinalize::Ordinalize;
 
 pub mod game;
@@ -35,7 +33,6 @@ use sandbox::*;
 use environment::*;
 
 use crate::*;
-
 use super::gamescope::*;
 use super::main::PreferencesAppMsg;
 
@@ -473,7 +470,9 @@ impl SimpleAsyncComponent for EnhancementsApp {
         let widgets = view_output!();
 
         if !is_wayland_available() {
-            widgets.winewayland_row.set_tooltip_text(Some(&i18n!("winewayland-unavailable-tooltip")));
+            widgets
+                .winewayland_row
+                .set_tooltip_text(Some(&i18n!("winewayland-unavailable-tooltip")));
         }
 
         AsyncComponentParts {

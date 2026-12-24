@@ -29,7 +29,7 @@ features = ["all", "star-rail", "star-rail-patch"]
 # path = "../anime-launcher-sdk" # ! for dev purposes only
 
 [dependencies]
-agl-locale = { git = "https://github.com/an-anime-team/anime-games-launcher", rev = "e02fa3b09bf68a45f6f302e86692732231059844" }
+agl-locale = { git = "https://github.com/an-anime-team/anime-games-launcher", rev = "e02fa3b09bf68a45f6f302e86692732231059844", default-features = false, features = ["json"] }
 
 relm4 = { version = "0.11", features = ["macros", "libadwaita"] }
 gtk = { package = "gtk4", version = "0.11", features = ["v4_16"] }

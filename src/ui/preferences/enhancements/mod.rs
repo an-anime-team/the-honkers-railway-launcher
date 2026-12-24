@@ -130,12 +130,27 @@ impl SimpleAsyncComponent for EnhancementsApp {
 
                     set_selected: CONFIG.game.wine.sync.ordinal() as u32,
 
-                    connect_selected_notify => |row| unsafe {
+                    connect_selected_notify[ntsync_warning_image] => move |row| unsafe {
                         if is_ready() && let Ok(mut config) = Config::get() {
                             config.game.wine.sync = WineSync::from_ordinal_unsafe(row.selected() as i8);
 
+                            if config.game.wine.sync == WineSync::NTSync && !std::fs::exists("/dev/ntsync").unwrap_or(false) {
+                                ntsync_warning_image.set_visible(true)
+                            } else {
+                                ntsync_warning_image.set_visible(false)
+                            }
+
                             Config::update(config);
                         }
+                    },
+
+                    #[name = "ntsync_warning_image"]
+                    add_suffix = &gtk::Image::from_icon_name("dialog-warning-symbolic") {
+                        set_tooltip: &i18n!("ntsync-unavailable"),
+                        add_css_class: "warning",
+                        set_visible:
+                            CONFIG.game.wine.sync == WineSync::NTSync
+                            && !std::fs::exists("/dev/ntsync").unwrap_or(false)
                     }
                 },
 

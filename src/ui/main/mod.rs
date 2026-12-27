@@ -201,9 +201,11 @@ impl SimpleComponent for App {
                         set_visible: model.style == LauncherStyle::Classic && model.use_video_background && model.loading.is_none() && crate::BACKGROUND_VIDEO_FILE.exists(),
 
                         #[wrap(Some)]
-                        set_paintable = &gtk::MediaFile::for_filename(crate::BACKGROUND_VIDEO_FILE.as_path()) {
+                        set_paintable = &gtk::MediaFile::new() {
                             set_muted: true,
+                            // Set before the filename, GTK ignores loop changes once the file starts opening
                             set_loop: true,
+                            set_filename: Some(crate::BACKGROUND_VIDEO_FILE.as_path()),
                             #[watch]
                             set_playing: !model.kill_game_button && model.style == LauncherStyle::Classic && model.use_video_background && model.loading.is_none() && crate::BACKGROUND_VIDEO_FILE.exists(),
 
